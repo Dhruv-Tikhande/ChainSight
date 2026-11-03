@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.log
+.DS_Store
+# frontend/dist/ is intentionally committed so Render can serve the UI without a Node build step
+.ipynb_checkpoints/

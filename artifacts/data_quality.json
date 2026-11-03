@@ -1,0 +1,28 @@
+{
+  "rows_raw": 10324,
+  "cols_raw": 33,
+  "duplicates_removed": 4,
+  "po_date_missing": 5729,
+  "rows_dropped_bad_dates": 0,
+  "text_placeholders_to_nan": {
+    "weight_kg": 3948,
+    "freight_usd": 4122
+  },
+  "shipment_mode_missing": 360,
+  "value_outliers_flagged": 109,
+  "rows_clean": 10320,
+  "late_rate": 0.1149,
+  "early_share": 0.2727,
+  "on_time_exact_share": 0.6124,
+  "date_min": "2006-05-02",
+  "date_max": "2015-12-31",
+  "countries": 43,
+  "vendors": 73,
+  "sites": 88,
+  "missing_after_clean": {
+    "po_sent_date": 5729,
+    "weight_kg": 3948,
+    "freight_usd": 4122,
+    "insurance_usd": 287
+  }
+}

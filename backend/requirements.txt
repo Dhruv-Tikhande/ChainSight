@@ -1,0 +1,18 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+pandas>=2.2
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+xgboost>=2.0
+networkx>=3.2
+joblib>=1.3
+pydantic>=2.6
+# dev / testing
+pytest>=8.0
+httpx>=0.27
+# notebook plotting
+matplotlib>=3.8
+seaborn>=0.13
+plotly>=5.20
