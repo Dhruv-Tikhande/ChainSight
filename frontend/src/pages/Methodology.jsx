@@ -3,22 +3,58 @@ import { useGet } from '../lib/api'
 import { fmtInt, fmtPct } from '../lib/format'
 import { TIERS } from '../lib/theme'
 
-const VIVA = [
-  ['What problem does this project solve?', 'Most supply-chain risk models output a disruption probability for one shipment or supplier, but do not show how a failure spreads through the network. ChainSight predicts which shipments are at risk and, separately, simulates what breaks downstream when a chosen node fails, with an interactive map of the effect.'],
-  ['Why the USAID SCMS dataset and not DataCo?', 'DataCo is a table of customer orders with no supplier or multi-tier structure, so any graph is a star, and its late-risk label is derived from the same shipping days it is meant to predict. SCMS has real vendors, manufacturing sites, fulfilment routes and destination countries, plus scheduled and actual delivery dates, so both the graph and the label are meaningful.'],
-  ['How is a "disruption" defined?', 'A shipment is late if its delivered date is after its scheduled delivery date. No public dataset records real node failures, so lateness is our measurable proxy for disruption, and the cascade is a documented model rather than observed history.'],
-  ['What is data leakage and how did you avoid it?', 'Leakage is giving the model information from the future. We excluded delivered date, delay days and the freight invoice. Vendor and lane "track record" features count only deliveries that finished before the shipment\'s scheduled date and exclude the row itself. Splits are chronological.'],
-  ['Why a time-based split instead of a random one?', 'Shipments from the same vendor and period are correlated, so a random split would let the model see neighbours of the test rows. Training on the past and testing on the future mimics real deployment and gives a more honest score.'],
-  ['Only about 12% of shipments are late. How did you handle that?', 'Accuracy is misleading (always predicting on-time scores about 88%), so we report recall, precision, F1, PR-AUC and ROC-AUC. Models use class weights and the decision threshold is chosen on a validation period to maximise F1.'],
-  ['How did you choose the final model?', 'By ROC-AUC on the validation period, not the test period, so the test set stays untouched. We also run expanding-window cross-validation on the early years; its lower, noisier AUC shows the signal is moderate and drifts over time.'],
-  ['How is the network built?', 'Four tiers: manufacturing site → vendor → fulfilment channel (fulfil-via plus shipment mode) → destination country. Each shipment adds flow along its path, and edge weight is the total order value that travelled that link.'],
-  ['Which graph algorithms did you use and why?', 'Betweenness centrality finds bridge nodes, PageRank finds nodes that carry weight, Louvain finds natural communities, and articulation points find single points of failure. We also rank every node by simulated impact, which is the most decision-relevant measure.'],
-  ['Explain the cascading-failure model.', 'A chosen node fails. Then, repeatedly, any downstream node that has lost at least θ (default 50%) of its inbound value to failed nodes also fails. When no new node fails the cascade stops. Nodes that lose some, but less than θ, are marked degraded.'],
-  ['What are the assumptions and limits of the cascade?', 'Value is the flow weight; propagation is downstream only; θ is a single threshold for all nodes; capacity of backups is a user-set surge fraction. These are modelling choices, so the simulator exposes θ and the surge as sliders to test sensitivity.'],
-  ['How does machine learning connect to the graph?', 'Each node gets a risk value that blends its shrunk historical late rate with the average model score of its shipments. The Monte-Carlo stress test turns these into failure probabilities, fails many nodes at random, runs the cascade each time and reports the distribution of losses.'],
-  ['How do you suggest recovery?', 'For every country and product lane that loses supply, we look for vendors with an unaffected path that already serve the same lane and assume they can absorb a fraction of their current volume. Lanes with no such vendor list candidates to qualify.'],
-  ['What would you improve with more time?', 'Real disruption events or lead-time data for validation, node capacities, time-varying graphs, probabilistic calibration of the score, and a deployment with scheduled data refreshes.'],
+
+const FAQS = [
+  [
+    'What is ChainSight and what does it do?',
+    'ChainSight is a supply-chain risk intelligence platform that combines machine learning and network graph analytics. It identifies shipments at risk of delay, visualizes supplier relationships, simulates cascading disruptions, and helps explore alternative recovery options.'
+  ],
+  [
+    'What supply-chain problems does ChainSight address?',
+    'Traditional shipment risk models often focus on individual shipments. ChainSight goes further by connecting shipments through a supply-chain network and showing how a disruption at one node can affect downstream suppliers, fulfilment channels, and destination countries.'
+  ],
+  [
+    'What dataset powers the platform?',
+    'ChainSight uses the USAID SCMS Delivery History dataset. It contains shipment records involving vendors, manufacturing sites, fulfilment routes, destination countries, scheduled delivery dates, and actual delivery dates.'
+  ],
+  [
+    'How does ChainSight identify at-risk shipments?',
+    'The platform uses a machine learning classification model to estimate the probability of a shipment being late. It considers features such as vendor, manufacturing site, geography, product, shipment mode, order value, weight, lead time, and calendar information.'
+  ],
+  [
+    'How does the machine learning model work?',
+    'Shipment records are cleaned and transformed into predictive features. Multiple classification models are evaluated using a chronological training, validation, and testing split. The final model is selected using validation ROC-AUC, while the test set is kept separate for final evaluation.'
+  ],
+  [
+    'How is the supply-chain network visualized?',
+    'The network is represented using four connected tiers: manufacturing site, vendor, fulfilment channel, and destination country. Each shipment contributes its order value to the corresponding network links, helping visualize the flow of goods and identify important nodes.'
+  ],
+  [
+    'How does the cascading failure simulation work?',
+    'A user selects a node to simulate its failure. The system then checks downstream nodes and marks a node as failed when it loses at least the configured percentage of its inbound order value due to previously failed nodes. The process continues until no additional nodes fail.'
+  ],
+  [
+    'How does ChainSight measure disruption impact?',
+    'The platform evaluates the order value affected by a simulated failure. It distinguishes direct losses caused by the initially failed node from additional cascading losses caused by downstream failures.'
+  ],
+  [
+    'How does the platform identify alternative suppliers?',
+    'For affected country and product lanes, ChainSight searches for vendors with an unaffected supply path that already serve the same lane. These vendors are considered potential recovery candidates, with their assumed additional capacity controlled by a configurable surge percentage.'
+  ],
+  [
+    'Which graph algorithms are used?',
+    'ChainSight uses Betweenness Centrality to identify bridge nodes, PageRank to identify influential nodes, Louvain Community Detection to discover network communities, and Articulation Point Detection to identify single points of failure.'
+  ],
+  [
+    'How reliable are the predictions and simulations?',
+    'Prediction reliability is evaluated using metrics such as precision, recall, F1-score, PR-AUC, and ROC-AUC. The simulation is based on configurable assumptions rather than observed historical node failures, so its results should be interpreted as scenario analysis rather than guaranteed forecasts.'
+  ],
+  [
+    'What are the current limitations of ChainSight?',
+    'The dataset does not contain ground-truth records of actual node failures or detailed supplier capacities. Shipment lateness is therefore used as a proxy for disruption. The network also simplifies real-world supply chains, and predictive performance may vary across different time periods.'
+  ]
 ]
+
 
 export default function Methodology() {
   const m = useGet('/methodology')
