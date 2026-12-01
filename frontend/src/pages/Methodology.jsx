@@ -5,54 +5,18 @@ import { TIERS } from '../lib/theme'
 
 
 const FAQS = [
-  [
-    'What is ChainSight and what does it do?',
-    'ChainSight is a supply-chain risk intelligence platform that combines machine learning and network graph analytics. It identifies shipments at risk of delay, visualizes supplier relationships, simulates cascading disruptions, and helps explore alternative recovery options.'
-  ],
-  [
-    'What supply-chain problems does ChainSight address?',
-    'Traditional shipment risk models often focus on individual shipments. ChainSight goes further by connecting shipments through a supply-chain network and showing how a disruption at one node can affect downstream suppliers, fulfilment channels, and destination countries.'
-  ],
-  [
-    'What dataset powers the platform?',
-    'ChainSight uses the USAID SCMS Delivery History dataset. It contains shipment records involving vendors, manufacturing sites, fulfilment routes, destination countries, scheduled delivery dates, and actual delivery dates.'
-  ],
-  [
-    'How does ChainSight identify at-risk shipments?',
-    'The platform uses a machine learning classification model to estimate the probability of a shipment being late. It considers features such as vendor, manufacturing site, geography, product, shipment mode, order value, weight, lead time, and calendar information.'
-  ],
-  [
-    'How does the machine learning model work?',
-    'Shipment records are cleaned and transformed into predictive features. Multiple classification models are evaluated using a chronological training, validation, and testing split. The final model is selected using validation ROC-AUC, while the test set is kept separate for final evaluation.'
-  ],
-  [
-    'How is the supply-chain network visualized?',
-    'The network is represented using four connected tiers: manufacturing site, vendor, fulfilment channel, and destination country. Each shipment contributes its order value to the corresponding network links, helping visualize the flow of goods and identify important nodes.'
-  ],
-  [
-    'How does the cascading failure simulation work?',
-    'A user selects a node to simulate its failure. The system then checks downstream nodes and marks a node as failed when it loses at least the configured percentage of its inbound order value due to previously failed nodes. The process continues until no additional nodes fail.'
-  ],
-  [
-    'How does ChainSight measure disruption impact?',
-    'The platform evaluates the order value affected by a simulated failure. It distinguishes direct losses caused by the initially failed node from additional cascading losses caused by downstream failures.'
-  ],
-  [
-    'How does the platform identify alternative suppliers?',
-    'For affected country and product lanes, ChainSight searches for vendors with an unaffected supply path that already serve the same lane. These vendors are considered potential recovery candidates, with their assumed additional capacity controlled by a configurable surge percentage.'
-  ],
-  [
-    'Which graph algorithms are used?',
-    'ChainSight uses Betweenness Centrality to identify bridge nodes, PageRank to identify influential nodes, Louvain Community Detection to discover network communities, and Articulation Point Detection to identify single points of failure.'
-  ],
-  [
-    'How reliable are the predictions and simulations?',
-    'Prediction reliability is evaluated using metrics such as precision, recall, F1-score, PR-AUC, and ROC-AUC. The simulation is based on configurable assumptions rather than observed historical node failures, so its results should be interpreted as scenario analysis rather than guaranteed forecasts.'
-  ],
-  [
-    'What are the current limitations of ChainSight?',
-    'The dataset does not contain ground-truth records of actual node failures or detailed supplier capacities. Shipment lateness is therefore used as a proxy for disruption. The network also simplifies real-world supply chains, and predictive performance may vary across different time periods.'
-  ]
+  ['What is ChainSight and what does it do?', 'ChainSight is a supply-chain risk intelligence platform that combines machine learning and network graph analytics. It identifies shipments at risk of delay, visualizes supplier relationships, simulates cascading disruptions, and helps explore alternative recovery options.'],
+  ['What supply-chain problems does ChainSight address?', 'Traditional shipment risk models often focus on individual shipments. ChainSight goes further by connecting shipments through a supply-chain network and showing how a disruption at one node can affect downstream suppliers, fulfilment channels, and destination countries.'],
+  ['What dataset powers the platform?', 'ChainSight uses the USAID SCMS Delivery History dataset. It contains shipment records involving vendors, manufacturing sites, fulfilment routes, destination countries, scheduled delivery dates, and actual delivery dates.'],
+  ['How does ChainSight identify at-risk shipments?', 'The platform uses a machine learning classification model to estimate the probability of a shipment being late. It considers features such as vendor, manufacturing site, geography, product, shipment mode, order value, weight, lead time, and calendar information.'],
+  ['How does the machine learning model work?', 'Shipment records are cleaned and transformed into predictive features. Multiple classification models are evaluated using a chronological training, validation, and testing split. The final model is selected using validation ROC-AUC, while the test set is kept separate for final evaluation.'],
+  ['How is the supply-chain network visualized?', 'The network is represented using four connected tiers: manufacturing site, vendor, fulfilment channel, and destination country. Each shipment contributes its order value to the corresponding network links, helping visualize the flow of goods and identify important nodes.'],
+  ['How does the cascading failure simulation work?', 'A user selects a node to simulate its failure. The system then checks downstream nodes and marks a node as failed when it loses at least the configured percentage of its inbound order value due to previously failed nodes. The process continues until no additional nodes fail.'],
+  ['How does ChainSight measure disruption impact?', 'The platform evaluates the order value affected by a simulated failure. It distinguishes direct losses caused by the initially failed node from additional cascading losses caused by downstream failures.'],
+  ['How does the platform identify alternative suppliers?', 'For affected country and product lanes, ChainSight searches for vendors with an unaffected supply path that already serve the same lane. These vendors are considered potential recovery candidates, with their assumed additional capacity controlled by a configurable surge percentage.'],
+  ['Which graph algorithms are used?', 'ChainSight uses Betweenness Centrality to identify bridge nodes, PageRank to identify influential nodes, Louvain Community Detection to discover network communities, and Articulation Point Detection to identify single points of failure.'],
+  ['How reliable are the predictions and simulations?', 'Prediction reliability is evaluated using metrics such as precision, recall, F1-score, PR-AUC, and ROC-AUC. The simulation is based on configurable assumptions rather than observed historical node failures, so its results should be interpreted as scenario analysis rather than guaranteed forecasts.'],
+  ['What are the current limitations of ChainSight?', 'The dataset does not contain ground-truth records of actual node failures or detailed supplier capacities. Shipment lateness is therefore used as a proxy for disruption. The network also simplifies real-world supply chains, and predictive performance may vary across different time periods.']
 ]
 
 
