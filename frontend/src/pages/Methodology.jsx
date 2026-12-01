@@ -60,7 +60,7 @@ export default function Methodology() {
   const m = useGet('/methodology')
   return (
     <div className="fade-in space-y-4">
-      <PageHeader title="Methodology">How the numbers are produced, what they assume, and where they stop being reliable. Written to double as viva preparation.</PageHeader>
+      <PageHeader title="Methodology"> Explore how ChainSight processes supply-chain data, generates risk predictions, analyzes network dependencies, and simulates disruptions. </PageHeader>
       <Async state={m}>{(d) => <Body d={d} />}</Async>
     </div>
   )
@@ -137,9 +137,9 @@ function Body({ d }) {
         </Panel>
       </div>
 
-      <Panel title="Viva questions and answers" note="Open any question for a model answer.">
+      <Panel title="Frequently Asked Questions" note="Learn more about ChainSight, its technology, and methodology.">
         <div className="divide-y divide-line">
-          {VIVA.map(([qn, a]) => (
+          {FAQS.map(([qn, a]) => (
             <details key={qn} className="group py-2.5">
               <summary className="cursor-pointer list-none text-[14px] font-semibold text-ink marker:hidden"><span className="mr-2 inline-block text-accent transition-transform group-open:rotate-90">▸</span>{qn}</summary>
               <p className="mt-1.5 max-w-[78ch] pl-5 text-[13.5px] text-ink2">{a}</p>
